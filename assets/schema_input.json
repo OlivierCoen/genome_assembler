@@ -1,0 +1,63 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "genome_assembler pipeline - params.input schema",
+    "description": "Schema for the file provided with params.input",
+    "type": "array",
+    "items": {
+        "type": "object",
+        "properties": {
+            "name": {
+                "type": "string",
+                "pattern": "^\\S+$",
+                "errorMessage": "Assembly name must be provided and cannot contain spaces",
+                "meta": ["id"]
+            },
+            "platform": {
+                "type": "string",
+                "description": "The platform used for sequencing: nanopore / pacbio",
+                "enum": ["nanopore", "pacbio"],
+                "errorMessage": "platform must be provided and must be 'nanopore' or 'pacbio'",
+                "meta": ["platform"]
+            },
+            "genome_size": {
+                "type": "number",
+                "errorMessage": "Genome size must be provided and must contain digits only",
+                "meta": ["genome_size"]
+            },
+            "reads": {
+                "type": "string",
+                "format": "file-path",
+                "exists": true,
+                "pattern": "^\\S+\\.f(ast)?[qa]\\.gz$",
+                "description": "Path to raw long reads (compressed) for draft assembly. File must be a compressed Fastq (preferred) / Fasta file.",
+                "errorMessage": "File must be a compressed Fastq (preferred) / Fasta file. File name cannot contain spaces."
+            },
+            "hic_fastq_1": {
+                "type": "string",
+                "format": "file-path",
+                "exists": true,
+                "pattern": "^\\S+\\.f(ast)?q\\.gz$",
+                "description": "Path to Fastq file (compressed) for Hi-C reads (R1).",
+                "errorMessage": "FastQ file for Hi-C reads cannot contain spaces and must have extension '.fq.gz' or '.fastq.gz'"
+            },
+            "hic_fastq_2": {
+                "type": "string",
+                "format": "file-path",
+                "exists": true,
+                "pattern": "^\\S+\\.f(ast)?q\\.gz$",
+                "description": "Path to Fastq file (compressed) for Hi-C reads (R2).",
+                "errorMessage": "FastQ file for Hi-C reads cannot contain spaces and must have extension '.fq.gz' or '.fastq.gz'"
+            },
+            "assembly": {
+                "type": "string",
+                "format": "file-path",
+                "exists": true,
+                "pattern": "^\\S+\\.f(ast)?a\\.gz$",
+                "description": "Path to assembly fasta file (compressed).",
+                "help_text": "You can provide an assembly combine specific steps to start at a desired step in the pipeline.",
+                "fa_icon": "fas fa-file-csv"
+            }
+        },
+        "required": ["name", "platform", "reads", "hic_fastq_1", "hic_fastq_2"]
+    }
+}
